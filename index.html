@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftPDF - Modern PDF Processing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- PDF Processing Libraries -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <script src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script src="https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand" onclick="goBack()">
+                <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14,2 14,8 20,8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10,9 9,9 8,9"></polyline>
+                </svg>
+                <span class="brand-text">SwiftPDF</span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link" onclick="scrollToHome()">Home</a>
+                <a href="#" class="nav-link" onclick="scrollToTools()">Tools</a>
+                <a href="#" class="nav-link" onclick="scrollToAbout()">About</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <div class="mobile-nav-links">
+                    <a href="#" class="nav-link" onclick="scrollToHome(); toggleMobileMenu()">Home</a>
+                    <a href="#" class="nav-link" onclick="scrollToTools(); toggleMobileMenu()">Tools</a>
+                    <a href="#" class="nav-link" onclick="scrollToAbout(); toggleMobileMenu()">About</a>
+                </div>
+            </div>
+            <div class="nav-indicator"></div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section id="homeSection" class="home-section">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+            <div class="home-content">
+                <div class="home-badge">✨ Trusted by thousands worldwide</div>
+                <h1 class="home-title">
+                    <span class="title-line">Transform Your</span>
+                    <span class="title-highlight">PDF Experience</span>
+                </h1>
+                <p class="home-description">Professional PDF processing tools that work entirely in your browser. No uploads, complete privacy, lightning-fast results.</p>
+                
+                <div class="home-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-text">
+                            <h3>100% Private</h3>
+                            <p>All processing happens locally</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">
+                            <h3>Lightning Fast</h3>
+                            <p>Instant results, no waiting</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-text">
+                            <h3>Works Offline</h3>
+                            <p>No internet required</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="home-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="12">0</span>
+                        <span class="stat-label">PDF Tools</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="100">0</span><span class="stat-percent">%</span>
+                        <span class="stat-label">Private</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="0">0</span>
+                        <span class="stat-label">Uploads</span>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <button class="cta-button primary" onclick="scrollToTools()">
+                        <span>Get Started Free</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <button class="cta-button secondary" onclick="scrollToTools()">
+                        <span>View All Tools</span>
+                    </button>
+                </div>
+                
+                <div class="contact-section">
+                    <h2>Get in Touch</h2>
+                    <p>Have questions or feedback? We'd love to hear from you.</p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-item" onclick="window.location.href='mailto:sd.sumon.deb.2001@gmail.com'">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <h3>Email</h3>
+                            <p>sd.sumon.deb.2001@gmail.com</p>
+                        </div>
+                        
+                        <div class="contact-item" onclick="window.open('https://github.com/LazyCr0w', '_blank')">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                                </svg>
+                            </div>
+                            <h3>GitHub</h3>
+                            <p>github.com/LazyCr0w</p>
+                        </div>
+                        
+                        <div class="contact-item" onclick="window.open('https://linkedin.com/in/sumon-deb-742346314/', '_blank')">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                            </div>
+                            <h3>LinkedIn</h3>
+                            <p>linkedin.com/in/sumon-deb-742346314/</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="toolsGrid" class="tools-section">
+            <div class="section-header">
+                <h2 class="section-title">Choose Your Tool</h2>
+                <p class="section-subtitle">Select from our comprehensive suite of PDF processing tools</p>
+            </div>
+            
+            <div class="tools-grid">
+                <article class="tool-card" onclick="selectTool('merge')">
+                    <div class="tool-header">
+                        <div class="tool-icon merge-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7,10 12,15 17,10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                        </div>
+                        <span class="tool-badge">Popular</span>
+                    </div>
+                    <h3 class="tool-title">Merge PDF</h3>
+                    <p class="tool-description">Combine multiple PDF files into a single document</p>
+                </article>
+                
+                <article class="tool-card" onclick="selectTool('split')">
+                    <div class="tool-header">
+                        <div class="tool-icon split-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                                <line x1="9" y1="15" x2="15" y2="15"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="tool-title">Split PDF</h3>
+                    <p class="tool-description">Extract specific pages or split into multiple files</p>
+                </article>
+                
+                <article class="tool-card" onclick="selectTool('compress')">
+                    <div class="tool-header">
+                        <div class="tool-icon compress-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="16,16 12,12 8,16"></polyline>
+                                <line x1="12" y1="12" x2="12" y2="21"></line>
+                                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+                                <polyline points="16,16 12,12 8,16"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="tool-title">Compress PDF</h3>
+                    <p class="tool-description">Reduce file size while maintaining quality</p>
+                </article>
+                
+
+                
+                <article class="tool-card" onclick="selectTool('unlock')">
+                    <div class="tool-header">
+                        <div class="tool-icon unlock-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="3" y="11" width="18" height="10" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="tool-title">Unlock PDF</h3>
+                    <p class="tool-description">Remove password protection from PDFs</p>
+                </article>
+                
+
+                
+                <article class="tool-card" onclick="selectTool('pdf-to-word')">
+                    <div class="tool-header">
+                        <div class="tool-icon word-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10,9 9,9 8,9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="tool-title">PDF ⇄ Word</h3>
+                    <p class="tool-description">Convert between PDF and Word documents</p>
+                </article>
+                
+                <article class="tool-card" onclick="selectTool('pdf-to-excel')">
+                    <div class="tool-header">
+                        <div class="tool-icon excel-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                                <rect x="8" y="12" width="8" height="7"></rect>
+                                <line x1="8" y1="16" x2="16" y2="16"></line>
+                                <line x1="12" y1="12" x2="12" y2="19"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="tool-title">PDF ⇄ Excel</h3>
+                    <p class="tool-description">Convert between PDF and Excel spreadsheets</p>
+                </article>
+                
+                <article class="tool-card" onclick="selectTool('pdf-to-ppt')">
+                    <div class="tool-header">
+                        <div class="tool-icon ppt-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                                <rect x="8" y="12" width="8" height="6"></rect>
+                                <line x1="10" y1="14" x2="14" y2="14"></line>
+                                <line x1="10" y1="16" x2="14" y2="16"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="tool-title">PDF ⇄ PowerPoint</h3>
+                    <p class="tool-description">Convert between PDF and PowerPoint presentations</p>
+                </article>
+                
+                <article class="tool-card" onclick="selectTool('pdf-to-images')">
+                    <div class="tool-header">
+                        <div class="tool-icon image-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21,15 16,10 5,21"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="tool-title">PDF ⇄ Images</h3>
+                    <p class="tool-description">Convert between PDF and image files</p>
+                </article>
+                
+                <article class="tool-card" onclick="selectTool('pdf-to-text')">
+                    <div class="tool-header">
+                        <div class="tool-icon text-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="4,7 4,4 20,4 20,7"></polyline>
+                                <line x1="9" y1="20" x2="15" y2="20"></line>
+                                <line x1="12" y1="4" x2="12" y2="20"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="tool-title">PDF ⇄ Text</h3>
+                    <p class="tool-description">Convert between PDF and text files</p>
+                </article>
+                
+                <article class="tool-card" onclick="selectTool('watermark')">
+                    <div class="tool-header">
+                        <div class="tool-icon watermark-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                                <path d="M12 18v-6l-3-3 3-3 3 3-3 3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="tool-title">Add Watermark</h3>
+                    <p class="tool-description">Add text watermarks to PDF pages</p>
+                </article>
+                
+                <article class="tool-card" onclick="selectTool('ocr')">
+                    <div class="tool-header">
+                        <div class="tool-icon ocr-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                                <path d="M10 12.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"></path>
+                                <path d="M10 12.5V10a2 2 0 0 1 4 0v1.5"></path>
+                            </svg>
+                        </div>
+                        <span class="tool-badge">New</span>
+                    </div>
+                    <h3 class="tool-title">OCR Text</h3>
+                    <p class="tool-description">Extract text from scanned PDFs using OCR</p>
+                </article>
+                
+
+                
+
+            </div>
+            
+            <div class="contact-section">
+                <h2>Get in Touch</h2>
+                <p>Have questions or feedback? We'd love to hear from you.</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-item" onclick="window.location.href='mailto:sd.sumon.deb.2001@gmail.com'">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Email</h3>
+                        <p>sd.sumon.deb.2001@gmail.com</p>
+                    </div>
+                    
+                    <div class="contact-item" onclick="window.open('https://github.com/LazyCr0w', '_blank')">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                            </svg>
+                        </div>
+                        <h3>GitHub</h3>
+                        <p>github.com/LazyCr0w</p>
+                    </div>
+                    
+                    <div class="contact-item" onclick="window.open('https://linkedin.com/in/sumon-deb-742346314/', '_blank')">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3>LinkedIn</h3>
+                        <p>linkedin.com/in/sumon-deb-742346314/</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="aboutSection" class="about-section">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-header">
+                    <h1 class="about-title">About SwiftPDF</h1>
+                    <p class="about-subtitle">The future of PDF processing is here - completely private, lightning-fast, and browser-based.</p>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">🚀</div>
+                        <div class="timeline-content">
+                            <h3>Our Mission</h3>
+                            <p>To provide professional-grade PDF processing tools that respect your privacy while delivering exceptional performance. No servers, no uploads, just pure client-side power.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker">🔧</div>
+                        <div class="timeline-content">
+                            <h3>12 Powerful Tools</h3>
+                            <p>Merge, split, compress, unlock, convert to Word/Excel/PowerPoint/Images/Text, add watermarks, and extract text with OCR - all in one place.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker">🛡️</div>
+                        <div class="timeline-content">
+                            <h3>Static Architecture</h3>
+                            <p>Built as a static web application using pure JavaScript and modern web APIs. No backend servers means zero data exposure and maximum security.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="benefits-section">
+                    <h2>Why Choose Static PDF Processing?</h2>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-item pros">
+                            <h3>✅ Benefits</h3>
+                            <ul>
+                                <li><strong>100% Private:</strong> Files never leave your device</li>
+                                <li><strong>Lightning Fast:</strong> No upload/download delays</li>
+                                <li><strong>Works Offline:</strong> Process PDFs without internet</li>
+                                <li><strong>No File Size Limits:</strong> Process large files locally</li>
+                                <li><strong>Free Forever:</strong> No subscriptions or hidden costs</li>
+                                <li><strong>Cross-Platform:</strong> Works on any modern browser</li>
+                                <li><strong>No Registration:</strong> Start using immediately</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="benefit-item cons">
+                            <h3>⚠️ Considerations</h3>
+                            <ul>
+                                <li><strong>Browser Dependency:</strong> Requires modern browser support</li>
+                                <li><strong>Memory Usage:</strong> Large files use device RAM</li>
+                                <li><strong>Processing Power:</strong> Speed depends on device capabilities</li>
+                                <li><strong>Feature Limitations:</strong> Some advanced PDF features may not be supported</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tech-section">
+                    <h2>Technology Stack</h2>
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <div class="tech-icon pdf-lib">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14,2 14,8 20,8"></polyline>
+                                    <path d="M9 13h6M9 17h3"></path>
+                                </svg>
+                            </div>
+                            <h3>PDF-lib</h3>
+                            <p>Core PDF manipulation and creation engine</p>
+                            <div class="tech-badge">Core</div>
+                        </div>
+                        <div class="tech-card">
+                            <div class="tech-icon pdf-js">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"></path>
+                                </svg>
+                            </div>
+                            <h3>PDF.js</h3>
+                            <p>Mozilla's powerful PDF rendering engine</p>
+                            <div class="tech-badge">Mozilla</div>
+                        </div>
+                        <div class="tech-card">
+                            <div class="tech-icon xlsx">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                    <path d="M9 9h6M9 13h6M9 17h3"></path>
+                                </svg>
+                            </div>
+                            <h3>XLSX</h3>
+                            <p>Excel spreadsheet processing and generation</p>
+                            <div class="tech-badge">Excel</div>
+                        </div>
+                        <div class="tech-card">
+                            <div class="tech-icon jszip">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M16 22h2a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v3"></path>
+                                    <polyline points="14,2 14,8 20,8"></polyline>
+                                    <path d="M10 20v-1a2 2 0 1 1 4 0v1a2 2 0 1 1-4 0Z"></path>
+                                </svg>
+                            </div>
+                            <h3>JSZip</h3>
+                            <p>DOCX file creation and ZIP handling</p>
+                            <div class="tech-badge">Word</div>
+                        </div>
+                        <div class="tech-card">
+                            <div class="tech-icon pptx">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                    <path d="M8 21l4-7 4 7M8 21h8"></path>
+                                </svg>
+                            </div>
+                            <h3>PptxGenJS</h3>
+                            <p>PowerPoint presentation generation</p>
+                            <div class="tech-badge">PPT</div>
+                        </div>
+                        <div class="tech-card">
+                            <div class="tech-icon canvas">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                    <path d="M9 9h6v6H9z"></path>
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                </svg>
+                            </div>
+                            <h3>Canvas API</h3>
+                            <p>Native browser image processing power</p>
+                            <div class="tech-badge">Native</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cta-section">
+                    <h2>Ready to Transform Your PDFs?</h2>
+                    <p>Experience the power of client-side PDF processing today.</p>
+                    <button class="cta-button primary" onclick="scrollToTools()">
+                        <span>Start Processing</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="contact-section">
+                    <h2>Get in Touch</h2>
+                    <p>Have questions or feedback? We'd love to hear from you.</p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-item" onclick="window.location.href='mailto:sd.sumon.deb.2001@gmail.com'">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <h3>Email</h3>
+                            <p>sd.sumon.deb.2001@gmail.com</p>
+                        </div>
+                        
+                        <div class="contact-item" onclick="window.open('https://github.com/LazyCr0w', '_blank')">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                                </svg>
+                            </div>
+                            <h3>GitHub</h3>
+                            <p>github.com/LazyCr0w</p>
+                        </div>
+                        
+                        <div class="contact-item" onclick="window.open('https://linkedin.com/in/sumon-deb-742346314/', '_blank')">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                            </div>
+                            <h3>LinkedIn</h3>
+                            <p>linkedin.com/in/sumon-deb-742346314/</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="uploadArea" class="upload-section">
+            <div class="upload-container">
+                <button class="back-btn" onclick="goBack()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="15,18 9,12 15,6"></polyline>
+                    </svg>
+                    Back to Tools
+                </button>
+                
+                <div class="upload-content">
+                    <h2 id="toolTitle" class="upload-title">Select PDF Files</h2>
+                    <p id="toolDescription" class="upload-description">Choose the PDF files you want to process</p>
+                    
+                    <div class="upload-zone">
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7,10 12,15 17,10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                        </div>
+                        <h3>Drop files here or click to browse</h3>
+                        <p>Supports PDF files up to 100MB</p>
+                        <input type="file" id="fileInput" class="file-input" accept=".pdf" multiple>
+                        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                            Choose PDF Files
+                        </button>
+                    </div>
+                    
+                    <!-- Quality Settings -->
+                    <div id="qualitySettings" class="quality-settings" style="display: none;">
+                        <div class="setting-group">
+                            <label for="compressionLevel">Compression Level:</label>
+                            <select id="compressionLevel">
+                                <option value="low">Low (Larger file, better quality)</option>
+                                <option value="medium" selected>Medium (Balanced)</option>
+                                <option value="high">High (Smaller file, lower quality)</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <label for="imageQuality">Image Quality:</label>
+                            <select id="imageQuality">
+                                <option value="1.0">Low (72 DPI)</option>
+                                <option value="1.5">Medium (108 DPI)</option>
+                                <option value="2.0" selected>High (144 DPI)</option>
+                                <option value="3.0">Ultra (216 DPI)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Page Range Settings -->
+                    <div id="pageRangeSettings" class="quality-settings" style="display: none;">
+                        <div class="setting-group">
+                            <label for="splitMode">Split Mode:</label>
+                            <select id="splitMode">
+                                <option value="all">All pages (separate files)</option>
+                                <option value="range">Page range</option>
+                                <option value="specific">Specific pages</option>
+                            </select>
+                        </div>
+                        <div class="setting-group" id="pageRangeInput" style="display: none;">
+                            <label for="pageRange">Pages:</label>
+                            <input type="text" id="pageRange" placeholder="e.g., 1-5, 8, 10-12">
+                        </div>
+                    </div>
+                    
+                    <!-- Watermark Settings -->
+                    <div id="watermarkSettings" class="quality-settings" style="display: none;">
+                        <div class="setting-group">
+                            <label for="watermarkText">Watermark Text:</label>
+                            <input type="text" id="watermarkText" placeholder="Enter watermark text">
+                        </div>
+                        <div class="setting-group">
+                            <label for="watermarkPosition">Position:</label>
+                            <select id="watermarkPosition">
+                                <option value="center">Center</option>
+                                <option value="top-left">Top Left</option>
+                                <option value="top-right">Top Right</option>
+                                <option value="bottom-left">Bottom Left</option>
+                                <option value="bottom-right">Bottom Right</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+
+                    
+                    <!-- Static process buttons for each tool -->
+                    <div class="process-buttons">
+                        <button id="mergeBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Merge PDFs</button>
+                        <button id="splitBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Split PDF</button>
+                        <button id="compressBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Compress PDF</button>
+
+                        <button id="unlockBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Unlock PDF</button>
+
+                        <button id="wordBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Convert to Word</button>
+                        <button id="excelBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Convert to Excel</button>
+                        <button id="pptBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Convert to PowerPoint</button>
+                        <button id="imagesBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Convert to Images</button>
+                        <button id="textBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Convert to Text</button>
+                        <button id="watermarkBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Add Watermark</button>
+                        <button id="ocrBtn" class="process-btn" onclick="processPDF(selectedFiles)" style="display: none;">Extract Text (OCR)</button>
+
+
+                    </div>
+                    
+                    <!-- Progress indicator -->
+                    <div id="progressContainer" class="progress-container" style="display: none;">
+                        <div class="progress-info">
+                            <span id="progressText">Processing...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="fileList" class="file-list"></div>
+                    
+                    <!-- Preview area -->
+                    <div id="previewContainer" class="preview-container" style="display: none;">
+                        <h3>File Preview</h3>
+                        <div id="previewGrid" class="preview-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
